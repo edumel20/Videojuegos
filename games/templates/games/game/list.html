@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="home_options">
+        <a class="button" href="{% url 'games:add-game' %}">Añadir VideoJuego</a>
+        <a class="button" href="{% url 'games:completed-games'%}">Juegos Completados</a>
+        <a class="button" href="{% url 'games:pending-games'%}">Juegos Pendientes</a>
+    </div>
+    <table class="games_table">
+        {% for game in games %}
+        <tr>
+            <td><a href="{% url 'games:game-detail' game.slug %}">{{game.title}}</a></td>
+            <td>{{ game.description }}</td>
+            <td><a href="{% url 'games:game-edit' game.slug %}">Editar</a></td>
+            {% if game.completed %}
+                <td><a href="{% url 'games:game-toggle'  game.slug %}">✅</a></td>
+            {%else%}
+                <td><a href="{% url 'games:game-toggle'  game.slug %}">❌</a></td>
+            {% endif %}
+            <td><a href="{% url 'games:game-delete' game.slug %}" >Eliminar</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
